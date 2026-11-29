@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import com.bidvelocity.auction.dto.PaymentRequest;
 import com.bidvelocity.auction.dto.PaymentResponse;
 
-@FeignClient(name = "payment-service")
+@FeignClient(name = "payment-service", url = "${PAYMENT_SERVICE_URL:}")
 public interface PaymentClient {
 
     @PostMapping("/api/payments")

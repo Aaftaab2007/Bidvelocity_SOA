@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.bidvelocity.auction.dto.BiddingWinnerResponse;
 
-@FeignClient(name = "bidding-service")
+@FeignClient(name = "bidding-service", url = "${BIDDING_SERVICE_URL:}")
 public interface BiddingClient {
 
     @GetMapping("/api/bids/auction/{auctionId}/winner")

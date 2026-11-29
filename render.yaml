@@ -1,28 +1,14 @@
 services:
-  - type: pserv
-    name: bidvelocity-eureka
-    runtime: docker
-    plan: starter
-    region: oregon
-    dockerfilePath: ./BidVelocity/eureka-server/Dockerfile
-    dockerContext: ./BidVelocity/eureka-server
-    autoDeploy: true
-    envVars:
-      - key: PORT
-        value: "10000"
-
   - type: web
     name: bidvelocity-auth
     runtime: docker
-    plan: starter
+    plan: free
     region: oregon
     dockerfilePath: ./BidVelocity/auth-service/Dockerfile
     dockerContext: ./BidVelocity/auth-service
     autoDeploy: true
     healthCheckPath: /actuator/health
     envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://bidvelocity-eureka:10000/eureka/
       - key: DB_HOST
         fromDatabase:
           name: bidvelocity-db
@@ -34,25 +20,29 @@ services:
       - key: DB_NAME
         value: bidvelocity
       - key: DB_USER
-        value: bidvelocity_app
+        fromDatabase:
+          name: bidvelocity-db
+          property: user
       - key: DB_PASSWORD
         fromDatabase:
           name: bidvelocity-db
           property: password
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
       - fromGroup: bidvelocity-auth-secrets
 
   - type: web
     name: bidvelocity-auction
     runtime: docker
-    plan: starter
+    plan: free
     region: oregon
     dockerfilePath: ./BidVelocity/auction-service/Dockerfile
     dockerContext: ./BidVelocity/auction-service
     autoDeploy: true
     healthCheckPath: /actuator/health
     envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://bidvelocity-eureka:10000/eureka/
       - key: DB_HOST
         fromDatabase:
           name: bidvelocity-db
@@ -64,24 +54,32 @@ services:
       - key: DB_NAME
         value: bidvelocity
       - key: DB_USER
-        value: bidvelocity_app
+        fromDatabase:
+          name: bidvelocity-db
+          property: user
       - key: DB_PASSWORD
         fromDatabase:
           name: bidvelocity-db
           property: password
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: BIDDING_SERVICE_URL
+        value: https://bidvelocity-bidding.onrender.com
+      - key: PAYMENT_SERVICE_URL
+        value: https://bidvelocity-payment.onrender.com
 
   - type: web
     name: bidvelocity-bidding
     runtime: docker
-    plan: starter
+    plan: free
     region: oregon
     dockerfilePath: ./BidVelocity/bidding-service/Dockerfile
     dockerContext: ./BidVelocity/bidding-service
     autoDeploy: true
     healthCheckPath: /actuator/health
     envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://bidvelocity-eureka:10000/eureka/
       - key: DB_HOST
         fromDatabase:
           name: bidvelocity-db
@@ -93,24 +91,30 @@ services:
       - key: DB_NAME
         value: bidvelocity
       - key: DB_USER
-        value: bidvelocity_app
+        fromDatabase:
+          name: bidvelocity-db
+          property: user
       - key: DB_PASSWORD
         fromDatabase:
           name: bidvelocity-db
           property: password
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: AUCTION_SERVICE_URL
+        value: https://bidvelocity-auction.onrender.com
 
   - type: web
     name: bidvelocity-payment
     runtime: docker
-    plan: starter
+    plan: free
     region: oregon
     dockerfilePath: ./BidVelocity/payment-service/Dockerfile
     dockerContext: ./BidVelocity/payment-service
     autoDeploy: true
     healthCheckPath: /actuator/health
     envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://bidvelocity-eureka:10000/eureka/
       - key: DB_HOST
         fromDatabase:
           name: bidvelocity-db
@@ -122,44 +126,65 @@ services:
       - key: DB_NAME
         value: bidvelocity
       - key: DB_USER
-        value: bidvelocity_app
+        fromDatabase:
+          name: bidvelocity-db
+          property: user
       - key: DB_PASSWORD
         fromDatabase:
           name: bidvelocity-db
           property: password
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: AUCTION_SERVICE_URL
+        value: https://bidvelocity-auction.onrender.com
 
   - type: web
     name: bidvelocity-gateway
     runtime: docker
-    plan: starter
+    plan: free
     region: oregon
     dockerfilePath: ./BidVelocity/api-gateway/Dockerfile
     dockerContext: ./BidVelocity/api-gateway
     autoDeploy: true
     healthCheckPath: /actuator/health
     envVars:
-      - key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
-        value: http://bidvelocity-eureka:10000/eureka/
+      - key: EUREKA_CLIENT_REGISTER_WITH_EUREKA
+        value: "false"
+      - key: EUREKA_CLIENT_FETCH_REGISTRY
+        value: "false"
+      - key: AUTH_SERVICE_URL
+        value: https://bidvelocity-auth.onrender.com
+      - key: AUCTION_SERVICE_URL
+        value: https://bidvelocity-auction.onrender.com
+      - key: BIDDING_SERVICE_URL
+        value: https://bidvelocity-bidding.onrender.com
+      - key: PAYMENT_SERVICE_URL
+        value: https://bidvelocity-payment.onrender.com
+      - key: BIDDING_SERVICE_WS_URL
+        value: wss://bidvelocity-bidding.onrender.com
       - fromGroup: bidvelocity-auth-secrets
 
   - type: web
     name: bidvelocity-frontend
-    runtime: docker
-    plan: starter
-    region: oregon
-    dockerfilePath: ./bidvelocity-frontend/Dockerfile
-    dockerContext: ./bidvelocity-frontend
+    runtime: static
+    buildCommand: cd bidvelocity-frontend && npm ci && npm run build
+    staticPublishPath: ./bidvelocity-frontend/dist
     autoDeploy: true
-    healthCheckPath: /
     envVars:
-      - key: API_BASE_URL
-        sync: false
+      - key: VITE_API_BASE_URL
+        value: https://bidvelocity-gateway.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
 
 databases:
   - name: bidvelocity-db
     databaseName: bidvelocity
     user: bidvelocity_app
-    plan: basic-256mb
+    plan: free
     region: oregon
     ipAllowList: []
 

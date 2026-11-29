@@ -48,7 +48,7 @@ Eureka Server provides service discovery.
 
 - Independent microservices
 - PostgreSQL persistence for backend services
-- Service discovery through Eureka
+- Eureka service discovery locally; direct public service URLs on Render's free tier
 - API Gateway as the client entry point
 - JWT-based authentication
 - REST/Feign communication
@@ -59,6 +59,11 @@ Eureka Server provides service discovery.
 ## Render Deployment
 
 The repository-root `render.yaml` deploys the frontend, API gateway, backend
-services, and PostgreSQL database as one Render Blueprint. Set the frontend's
-`API_BASE_URL` environment variable to the public URL of the deployed API
-gateway (for example, `https://bidvelocity-gateway.onrender.com`).
+services, and PostgreSQL database as one Render Blueprint. The static frontend
+build uses `VITE_API_BASE_URL` to reach the gateway at
+`https://bidvelocity-gateway.onrender.com`.
+
+The Blueprint uses Render's free plans. Free web services sleep after 15 minutes
+of inactivity and share a 750-instance-hour monthly workspace allowance. The
+free PostgreSQL database expires after 30 days; upgrade it before it expires to
+keep the database and its data.
