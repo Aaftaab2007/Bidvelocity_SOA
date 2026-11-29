@@ -1,1 +1,10 @@
 BidVelocity.zip 
+/BidVelocity/.metadata/
+/BidVelocity/**/target/
+/BidVelocity/**/.settings/
+/BidVelocity/**/.classpath
+/BidVelocity/**/.project
+/BidVelocity/**/settings.xml
+/bidvelocity-frontend/node_modules/
+/bidvelocity-frontend/dist/
+/bidvelocity-frontend/coverage/

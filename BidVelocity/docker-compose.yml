@@ -1,0 +1,80 @@
+version: "3.9"
+
+services:
+  eureka-server:
+    build:
+      context: ./eureka-server
+    container_name: eureka
+    ports:
+      - "8761:8761"
+    networks:
+      - bidvelocity-net
+
+  auth-service:
+    build:
+      context: ./auth-service
+    container_name: auth
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
+    ports:
+      - "8081:8080"
+    networks:
+      - bidvelocity-net
+
+  payment-service:
+    build:
+      context: ./payment-service
+    container_name: payment
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
+    ports:
+      - "8082:8080"
+    networks:
+      - bidvelocity-net
+
+  bidding-service:
+    build:
+      context: ./bidding-service
+    container_name: bidding
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
+    ports:
+      - "8083:8080"
+    networks:
+      - bidvelocity-net
+
+  auction-service:
+    build:
+      context: ./auction-service
+    container_name: auction
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
+    ports:
+      - "8084:8080"
+    networks:
+      - bidvelocity-net
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+    container_name: gateway
+    depends_on:
+      - eureka-server
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
+    ports:
+      - "8080:8080"
+    networks:
+      - bidvelocity-net
+
+networks:
+  bidvelocity-net:
+    driver: bridge

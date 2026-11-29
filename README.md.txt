@@ -39,7 +39,7 @@ Eureka Server provides service discovery.
 - Eureka
 - OpenFeign
 - Spring Data JPA
-- MySQL
+- PostgreSQL
 - WebSocket/STOMP
 - Maven
 - Actuator
@@ -47,7 +47,7 @@ Eureka Server provides service discovery.
 ## Architecture Principles
 
 - Independent microservices
-- Database per service
+- PostgreSQL persistence for backend services
 - Service discovery through Eureka
 - API Gateway as the client entry point
 - JWT-based authentication
@@ -55,3 +55,10 @@ Eureka Server provides service discovery.
 - Real-time WebSocket bidding
 - Centralized request routing
 - Health monitoring using Actuator
+
+## Render Deployment
+
+The repository-root `render.yaml` deploys the frontend, API gateway, backend
+services, and PostgreSQL database as one Render Blueprint. Set the frontend's
+`API_BASE_URL` environment variable to the public URL of the deployed API
+gateway (for example, `https://bidvelocity-gateway.onrender.com`).
