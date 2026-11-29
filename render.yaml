@@ -18,7 +18,9 @@ services:
           name: bidvelocity-db
           property: port
       - key: DB_NAME
-        value: bidvelocity
+        fromDatabase:
+          name: bidvelocity-db
+          property: database
       - key: DB_USER
         fromDatabase:
           name: bidvelocity-db
@@ -52,7 +54,9 @@ services:
           name: bidvelocity-db
           property: port
       - key: DB_NAME
-        value: bidvelocity
+        fromDatabase:
+          name: bidvelocity-db
+          property: database
       - key: DB_USER
         fromDatabase:
           name: bidvelocity-db
@@ -89,7 +93,9 @@ services:
           name: bidvelocity-db
           property: port
       - key: DB_NAME
-        value: bidvelocity
+        fromDatabase:
+          name: bidvelocity-db
+          property: database
       - key: DB_USER
         fromDatabase:
           name: bidvelocity-db
@@ -124,7 +130,9 @@ services:
           name: bidvelocity-db
           property: port
       - key: DB_NAME
-        value: bidvelocity
+        fromDatabase:
+          name: bidvelocity-db
+          property: database
       - key: DB_USER
         fromDatabase:
           name: bidvelocity-db
